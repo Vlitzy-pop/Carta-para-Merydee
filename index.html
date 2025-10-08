@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta para Merydee</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Montserrat', sans-serif;
+  overflow: hidden;
+  height: 100vh;
+  position: relative;
+  background: linear-gradient(135deg, #d55293, #af0faf);
+  background-size: 400% 400%;
+  animation: bgMove 15s ease-in-out infinite alternate;
+}
+
+@keyframes bgMove {
+  0% { background-position:0% 50%; }
+  50% { background-position:100% 50%; }
+  100% { background-position:0% 50%; }
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.8;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity:0; }
+  80% { opacity:0.8; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity:0; }
+}
+
+/* Sobres y cartas más grandes */
+.envelope, .page {
+  width: 600px;
+  min-height: 350px;
+}
+
+/* Sobre */
+.envelope {
+  background: #fffacd; 
+  border-radius: 8px;
+  position: absolute;
+  top:50%;
+  left:50%;
+  transform: translate(-50%, -50%) scale(1);
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  transition: transform 0.3s, box-shadow 0.3s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 50px;
+  color: #ff69b4;
+  z-index: 10;
+}
+
+.envelope:hover {
+  transform: translate(-50%, -50%) scale(1.05);
+  box-shadow: 0 15px 30px rgba(255,0,100,0.5);
+}
+
+/* Cartas */
+.page {
+  background: #fff8dc;
+  border: 2px solid #ff69b4;
+  padding: 25px;
+  position: absolute;
+  top:-400px; /* inicia más arriba */
+  left:50%;
+  transform: translateX(-50%) rotate(0deg);
+  border-radius: 6px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  opacity:0;
+  z-index:5;
+}
+
+.page.show {
+  animation: drop 0.8s ease forwards;
+}
+
+@keyframes drop {
+  0% { top:-400px; opacity:0; transform: translateX(-50%) translateY(0) rotate(-10deg); }
+  100% { top:50%; opacity:1; transform: translateX(-50%) translateY(-50%) rotate(0deg); }
+}
+
+.page p {
+  font-size: 32px;
+  line-height: 1.4;
+  color: #9b0b25;
+  margin-bottom: 12px;
+}
+
+/* Esquina para pasar páginas */
+.corner {
+  width: 40px;
+  height: 40px;
+  background: #ff69b4;
+  position: absolute;
+  top:0;
+  right:0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+.corner:hover { transform: scale(1.2); }
+
+/* RESPONSIVE PARA MÓVILES */
+@media (max-width: 600px) {
+  .envelope, .page {
+    width: 95%;
+    min-height: 400px;
+    font-size: 18px;
+    padding: 30px;
+  }
+  .page p { font-size: 22px; }
+  .corner { width: 60px; height: 60px; }
+  .envelope { font-size: 80px; }
+}
+</style>
+</head>
+<body>
+
+<div class="envelope" id="envelope">♥</div>
+
+<div class="page" id="page1">
+  <div class="corner" onclick="nextPage(1)"></div>
+  <p>Merydee, eres increíble</p>
+  <p>Desde que comencé a conocerte, me pareciste la chica más grandiosa, tierna y dulce del mundo</p>
+</div>
+
+<div class="page" id="page2">
+  <div class="corner" onclick="nextPage(2)"></div>
+  <p>Cada vez que pienso en ti, sonrío sin darme cuenta</p>
+  <p>Tu forma de expresarte y la manera en que compartes tus ideas son únicas</p>
+</div>
+
+<div class="page" id="page3">
+  <div class="corner" onclick="nextPage(3)"></div>
+  <p>Espero que cada día tengas más razones para sonreír</p>
+  <p>Quería que supieras lo mucho que admiro tu forma de ser y tus increíbles gustos, en música, moda y deportes además cuentas chistes mejor que yo</p>
+</div>
+
+<div class="page" id="page4">
+  <div class="corner" onclick="nextPage(4)"></div>
+  <p>Gracias por ser como eres, me haces feliz con solo existir</p>
+  <p>Cada mensaje tuyo siempre me hace reflexionar y aprender algo nuevo</p>
+</div>
+
+<div class="page" id="page5">
+  <div class="corner" onclick="nextPage(5)"></div>
+  <p>Eres única y especial… nunca lo olvides</p>
+  <p>Quiero que esta carta te recuerde lo importante que eres para mí y que cada que te sientas triste la leas</p>
+</div>
+
+<div class="page" id="page6">
+  <div class="corner" onclick="nextPage(6)"></div>
+  <p>Espero que disfrutes estas palabras y que te hagan sonreír</p>
+  <p>Gracias por tomarte el tiempo de leerlas :3</p>
+</div>
+
+<div id="finalMessage" style="
+  position:absolute; top:50%; left:50%; transform:translate(-50%, -50%) scale(0);
+  font-size: 50px; color:#261b21; font-weight:700; text-align:center; z-index:20;
+  transition: transform 0.8s ease, opacity 0.8s ease; opacity:0;
+">Te quiero mucho</div>
+
+<script>
+  // Partículas
+  const colors = ["#ff69b4","#9b0b25","#800080","#ff1493","#da70d6"];
+  for(let i=0;i<250;i++){
+    const p = document.createElement("div");
+    p.classList.add("particle");
+    const size = Math.random()*6+3;
+    p.style.width = p.style.height = size+"px";
+    p.style.left = Math.random()*100+"%";
+    p.style.top = Math.random()*-500+"px";
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    const duration = Math.random()*2+1.5;
+    p.style.animationDuration = duration+"s";
+    document.body.appendChild(p);
+  }
+
+  const envelope = document.getElementById('envelope');
+  const pages = [1,2,3,4,5,6];
+  let currentIndex = 0;
+
+  envelope.addEventListener('click', ()=>{
+    envelope.style.transform = "translate(-50%, -50%) scale(0)";
+    envelope.style.opacity = "0";
+    showPage(currentIndex);
+  });
+
+  function showPage(index){
+    if(index>=pages.length) return;
+    const page = document.getElementById('page'+pages[index]);
+    page.style.animation = 'none';
+    page.offsetHeight;
+    page.style.animation = ''; 
+    page.classList.add('show');
+  }
+
+  function nextPage(n){
+    const current = document.getElementById('page'+n);
+    current.classList.remove('show');
+    currentIndex = n;
+    if(currentIndex < pages.length){
+      showPage(currentIndex);
+    } else {
+      showFinalMessage();
+    }
+  }
+
+  function showFinalMessage(){
+    const msg = document.getElementById('finalMessage');
+    msg.style.transform = "translate(-50%, -50%) scale(1)";
+    msg.style.opacity = "1";
+    createFireworks();
+  }
+
+  function createFireworks(){
+    const colors = ["#ff1493","#ff69b4","#800080","#ffd700","#da70d6"];
+    for(let i=0;i<100;i++){
+      const f = document.createElement("div");
+      f.style.position = "absolute";
+      f.style.width = f.style.height = (Math.random()*5+3)+"px";
+      f.style.background = colors[Math.floor(Math.random()*colors.length)];
+      f.style.borderRadius = "50%";
+      f.style.left = Math.random()*100+"%";
+      f.style.top = Math.random()*100+"%";
+      f.style.opacity = 0;
+      f.style.zIndex = 15;
+      f.style.animation = `fireworks 1s ease forwards ${Math.random()}s`;
+      document.body.appendChild(f);
+    }
+  }
+
+  const style = document.createElement('style');
+  style.innerHTML = `
+  @keyframes fireworks {
+    0% { transform: scale(0); opacity:1; }
+    100% { transform: scale(3) translateY(-50px); opacity:0; }
+  }
+  `;
+  document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
